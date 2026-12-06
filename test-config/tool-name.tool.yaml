@@ -1,0 +1,80 @@
+# MCPHub tool config.
+# execution.type is either "httpcall" or "sh".
+# For httpcall, use method, url, headers, query, and/or body.
+# For httpcall auth, set authRef to the matching <name>.auth.yaml file.
+# For sh, use command, args, and optional env.
+# required is declared per input argument or output property.
+
+name: Search GitHub repositories
+uniqueId: github.search_repos
+description: Search GitHub repositories and return matching results.
+
+execution:
+  type: httpcall
+  httpcall:
+    method: GET
+    url: https://api.github.com/search/repositories
+    authRef: github
+    headers:
+      Accept: application/vnd.github+json
+    query:
+      q: "{{ inputArguments.query }}"
+      per_page: "{{ inputArguments.limit }}"
+
+inputArguments:
+  type: object
+  additionalProperties: false
+  properties:
+    query:
+      type: string
+      description: Search query.
+      minLength: 1
+      required: true
+    limit:
+      type: integer
+      description: Maximum number of repositories to return.
+      default: 10
+      minimum: 1
+      maximum: 100
+      required: false
+
+outputStructure:
+  type: object
+  properties:
+    total_count:
+      type: integer
+      description: Total number of matching repositories.
+      required: true
+    items:
+      type: array
+      description: Repositories returned by the search.
+      required: true
+      items:
+        type: object
+        properties:
+          full_name:
+            type: string
+            description: Repository name in owner/name form.
+            required: true
+          html_url:
+            type: string
+            description: Repository URL.
+            required: true
+          description:
+            type:
+              - string
+              - "null"
+            required: false
+          stargazers_count:
+            type: integer
+            required: false
+
+# Shell execution alternative:
+#
+# execution:
+#   type: sh
+#   sh:
+#     command: ./scripts/search-repositories.sh
+#     args:
+#       - "{{ inputArguments.query }}"
+#       - "{{ inputArguments.limit }}"

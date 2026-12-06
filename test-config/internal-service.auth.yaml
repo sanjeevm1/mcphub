@@ -1,0 +1,8 @@
+# MCPHub HTTP auth config: simple password.
+# Link from a tool with: authRef: internal-service
+# Sent as HTTP Basic auth with an empty username.
+
+name: internal-service
+type: password
+password:
+  value: ${SERVICE_PASSWORD}

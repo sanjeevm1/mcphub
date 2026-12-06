@@ -1,0 +1,42 @@
+# MCPHub tool config: shell execution example.
+# required is declared per input argument or output property.
+
+name: Check disk usage
+uniqueId: shell.disk_usage
+description: Report filesystem disk usage for a path.
+
+execution:
+  type: sh
+  sh:
+    command: df
+    args:
+      - "-h"
+      - "{{ inputArguments.path }}"
+    env:
+      LC_ALL: C
+
+inputArguments:
+  type: object
+  additionalProperties: false
+  properties:
+    path:
+      type: string
+      description: Filesystem path to inspect.
+      default: /
+      required: false
+
+outputStructure:
+  type: object
+  properties:
+    stdout:
+      type: string
+      description: Standard output from the command.
+      required: true
+    stderr:
+      type: string
+      description: Standard error from the command.
+      required: true
+    exitCode:
+      type: integer
+      description: Process exit code.
+      required: true

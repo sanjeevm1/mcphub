@@ -95,15 +95,17 @@ Each client connects to only the endpoint it needs:
 # Install (planned)
 npm install -g @mcphub/cli
 
-# Start the hub with a config file
-mcphub serve ./mcphub.yaml
+# Start the hub with a config directory
+mcphub serve ./test-config
 
 # List imported tools
 mcphub tools list
 
 # Create a collection interactively
-mcphub collections create research --pick github.search_repos,fetch.url,notes.*
+mcphub collections create research --pick github-search-repos,fetch-url
 ```
+
+See [`tools.md`](tools.md) for tool configuration, [`auth.md`](auth.md) for HTTP auth, and [`test-config/`](test-config/) for examples.
 
 ## License
 

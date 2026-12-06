@@ -1,0 +1,54 @@
+# MCPHub tool config: HTTP POST example.
+# Auth is defined in github.auth.yaml and linked with authRef.
+# required is declared per input argument or output property.
+
+name: Create GitHub issue
+uniqueId: github.create_issue
+description: Create an issue in a GitHub repository.
+
+execution:
+  type: httpcall
+  httpcall:
+    method: POST
+    url: https://api.github.com/repos/{{ inputArguments.owner }}/{{ inputArguments.repo }}/issues
+    authRef: github
+    headers:
+      Accept: application/vnd.github+json
+      Content-Type: application/json
+    body:
+      title: "{{ inputArguments.title }}"
+      body: "{{ inputArguments.body }}"
+
+inputArguments:
+  type: object
+  additionalProperties: false
+  properties:
+    owner:
+      type: string
+      description: Repository owner.
+      required: true
+    repo:
+      type: string
+      description: Repository name.
+      required: true
+    title:
+      type: string
+      description: Issue title.
+      required: true
+    body:
+      type: string
+      description: Issue body.
+      default: ""
+      required: false
+
+outputStructure:
+  type: object
+  properties:
+    number:
+      type: integer
+      description: Issue number.
+      required: true
+    html_url:
+      type: string
+      description: Issue URL.
+      required: true
